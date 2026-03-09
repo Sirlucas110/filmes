@@ -50,6 +50,7 @@ public class FilmeController {
         }
 
         Filme filmeCriado = filmeRepository.save(filme);
+
         return ResponseEntity.status(HttpStatus.CREATED).body(filmeCriado);
     }
 
