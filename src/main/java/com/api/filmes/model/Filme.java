@@ -2,6 +2,7 @@ package com.api.filmes.model;
 
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 import java.util.Objects;
 
@@ -13,12 +14,16 @@ public class Filme {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull
     private String titulo;
 
+    @NotNull
     private String diretor;
 
+    @NotNull
     private String genero;
 
+    @NotNull
     private Integer anoLancamento;
 
 
