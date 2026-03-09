@@ -3,6 +3,7 @@ package com.api.filmes.controller;
 import com.api.filmes.model.Filme;
 import com.api.filmes.repository.FilmeRepository;
 import com.api.filmes.service.FilmeService;
+import com.api.filmes.service.ImageService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
