@@ -31,11 +31,13 @@ public class FilmeController {
     }
 
     @GetMapping
+    @CrossOrigin(origins = "*", allowedHeaders = "*")
     public List<Filme> listar() {
         return filmeRepository.findAll();
     }
 
     @PostMapping
+    @CrossOrigin(origins = "*", allowedHeaders = "*")
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<Filme> criar(@Valid @RequestBody Filme filme) {
 
@@ -52,12 +54,14 @@ public class FilmeController {
     }
 
     @DeleteMapping("/{codigo}")
+    @CrossOrigin(origins = "*", allowedHeaders = "*")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void remover(@PathVariable Long codigo) {
         filmeRepository.deleteById(codigo);
     }
 
     @PutMapping("/{codigo}")
+    @CrossOrigin(origins = "*", allowedHeaders = "*")
     public Filme atualizar(@PathVariable Long codigo, @Valid @RequestBody Filme filme) {
         Filme filmeSalvo = filmeService.atualizar(codigo, filme);
 
