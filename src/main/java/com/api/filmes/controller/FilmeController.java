@@ -21,6 +21,14 @@ public class FilmeController {
     @Autowired
     private FilmeService filmeService;
 
+    @Autowired
+    private final ImageService imageService;
+
+    public FilmeController(FilmeRepository filmeRepository, ImageService imageService) {
+        this.filmeRepository = filmeRepository;
+        this.imageService = imageService;
+    }
+
     @GetMapping
     public List<Filme> listar() {
         return filmeRepository.findAll();
@@ -29,6 +37,15 @@ public class FilmeController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<Filme> criar(@Valid @RequestBody Filme filme) {
+
+        // 🔥 Busca o poster automaticamente
+        String posterUrl = imageService.buscarPoster(filme.getTitulo());
+
+        // Se encontrou imagem, salva no campo image
+        if (posterUrl != null) {
+            filme.setImage(posterUrl);
+        }
+
         Filme filmeCriado = filmeRepository.save(filme);
         return ResponseEntity.status(HttpStatus.CREATED).body(filmeCriado);
     }
