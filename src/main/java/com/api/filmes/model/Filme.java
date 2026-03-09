@@ -26,6 +26,8 @@ public class Filme {
     @NotNull
     private Integer anoLancamento;
 
+    private String image;
+
 
     public Long getId() {
         return id;
@@ -45,6 +47,14 @@ public class Filme {
 
     public String getDiretor() {
         return diretor;
+    }
+
+    public String getImage() {
+        return image;
+    }
+
+    public void setImage(String image) {
+        this.image = image;
     }
 
     public void setDiretor(String diretor) {
